@@ -10,50 +10,22 @@ using MvcMovie.Models;
 
 namespace MvcMovie.Controllers
 {
-    public class MoviesController : Controller
+    public class UsersController : Controller
     {
         private readonly MvcMovieContext _context;
 
-        public MoviesController(MvcMovieContext context)
+        public UsersController(MvcMovieContext context)
         {
             _context = context;
         }
 
-        // GET: Movies
-    public async Task<IActionResult> Index(string movieGenre, string searchString)
-    {
-        if (_context.Movie == null)
+        // GET: Users
+        public async Task<IActionResult> Index()
         {
-            return Problem("Entity set 'MvcMovieContext.Movie'  is null.");
+            return View(await _context.Users.ToListAsync());
         }
 
-        // Use LINQ to get list of genres.
-        IQueryable<string> genreQuery = from m in _context.Movie
-                                        orderby m.Genre
-                                        select m.Genre;
-        var movies = from m in _context.Movie
-                    select m;
-
-        if (!string.IsNullOrEmpty(searchString))
-        {
-            movies = movies.Where(s => s.Title!.ToUpper().Contains(searchString.ToUpper()));
-        }
-
-        if (!string.IsNullOrEmpty(movieGenre))
-        {
-            movies = movies.Where(x => x.Genre == movieGenre);
-        }
-
-        var movieGenreVM = new MovieGenreViewModel
-        {
-            Genres = new SelectList(await genreQuery.Distinct().ToListAsync()),
-            Movies = await movies.ToListAsync()
-        };
-
-        return View(movieGenreVM);
-    }
-
-        // GET: Movies/Details/5
+        // GET: Users/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -61,39 +33,39 @@ namespace MvcMovie.Controllers
                 return NotFound();
             }
 
-            var movie = await _context.Movie
+            var user = await _context.Users
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (movie == null)
+            if (user == null)
             {
                 return NotFound();
             }
 
-            return View(movie);
+            return View(user);
         }
 
-        // GET: Movies/Create
+        // GET: Users/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Movies/Create
+        // POST: Users/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,ReleaseDate,Genre,Price,Rating")] Movie movie)
+        public async Task<IActionResult> Create([Bind("Id,FisrtName,LastName,PhoneNumber")] User user)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(movie);
+                _context.Add(user);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(movie);
+            return View(user);
         }
 
-        // GET: Movies/Edit/5
+        // GET: Users/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -101,22 +73,22 @@ namespace MvcMovie.Controllers
                 return NotFound();
             }
 
-            var movie = await _context.Movie.FindAsync(id);
-            if (movie == null)
+            var user = await _context.Users.FindAsync(id);
+            if (user == null)
             {
                 return NotFound();
             }
-            return View(movie);
+            return View(user);
         }
 
-        // POST: Movies/Edit/5
+        // POST: Users/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,ReleaseDate,Genre,Price")] Movie movie)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,FisrtName,LastName,PhoneNumber")] User user)
         {
-            if (id != movie.Id)
+            if (id != user.Id)
             {
                 return NotFound();
             }
@@ -125,12 +97,12 @@ namespace MvcMovie.Controllers
             {
                 try
                 {
-                    _context.Update(movie);
+                    _context.Update(user);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!MovieExists(movie.Id))
+                    if (!UserExists(user.Id))
                     {
                         return NotFound();
                     }
@@ -141,10 +113,10 @@ namespace MvcMovie.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(movie);
+            return View(user);
         }
 
-        // GET: Movies/Delete/5
+        // GET: Users/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -152,34 +124,34 @@ namespace MvcMovie.Controllers
                 return NotFound();
             }
 
-            var movie = await _context.Movie
+            var user = await _context.Users
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (movie == null)
+            if (user == null)
             {
                 return NotFound();
             }
 
-            return View(movie);
+            return View(user);
         }
 
-        // POST: Movies/Delete/5
+        // POST: Users/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var movie = await _context.Movie.FindAsync(id);
-            if (movie != null)
+            var user = await _context.Users.FindAsync(id);
+            if (user != null)
             {
-                _context.Movie.Remove(movie);
+                _context.Users.Remove(user);
             }
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool MovieExists(int id)
+        private bool UserExists(int id)
         {
-            return _context.Movie.Any(e => e.Id == id);
+            return _context.Users.Any(e => e.Id == id);
         }
     }
 }
