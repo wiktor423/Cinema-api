@@ -1,4 +1,4 @@
-namespace MvcMovie.Models;
+namespace CinemaApp.Models;
 
 public class ErrorViewModel
 {

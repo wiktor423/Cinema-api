@@ -1,22 +1,20 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Reflection.Metadata;
+using Microsoft.AspNetCore.Identity;
+namespace CinemaApp.Models;
 
-namespace MvcMovie.Models;
 
-public class User
+public class User : IdentityUser
 {
-    public int Id { get; set; }
-
     [StringLength(20, MinimumLength = 3)]
     [Required]
-    public string? FisrtName { get; set; }
+    public string? FirstName { get; set; }
 
     [StringLength(20, MinimumLength = 3)]
     [Required]
     public string? LastName { get; set; }
 
-    [RegularExpression(@"^\d+$", ErrorMessage = "Phone number must contain only digits.")]
-    [Required]
-    public string? PhoneNumber { get; set; }
+    public ICollection<Reservation> Reservations { get; set; }
 }

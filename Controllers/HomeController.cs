@@ -1,9 +1,11 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using MvcMovie.Models;
+using CinemaApp.Models;
+using Microsoft.AspNetCore.Authorization;
 
-namespace MvcMovie.Controllers;
+namespace CinemaApp.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
     public IActionResult Index()
