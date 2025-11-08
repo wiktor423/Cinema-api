@@ -32,6 +32,10 @@ public static class SeedData
                 new Auditorium {Name = "Kino Muranów - Auditorium", RowNum = 4, SeatsPerRow = 10, CinemaId = cinemas[2].Id}
             };
 
+            cinemas[0].Auditorium = auditoriums[0]; 
+            cinemas[1].Auditorium = auditoriums[1]; 
+            cinemas[2].Auditorium = auditoriums[2]; 
+
             context.Auditoriums.AddRange(auditoriums);
             context.SaveChanges();
         }
