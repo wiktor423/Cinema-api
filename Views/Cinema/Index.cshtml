@@ -25,7 +25,9 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Name)
+                <a asp-controller="Sessions" asp-action="Index" asp-route-cinemaid="@item.Id">
+                    @item.Name
+                </a>
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.SeatsNum)

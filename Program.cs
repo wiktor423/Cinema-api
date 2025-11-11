@@ -47,7 +47,7 @@ using (var scope = app.Services.CreateScope())
     var adminUser = await userManager.FindByEmailAsync(adminEmail);
     if(adminUser == null)
     {
-        adminUser = new User {UserName = adminEmail, Email = adminEmail, FirstName = "Roman", LastName = "Podraza"};
+        adminUser = new User {UserName = adminEmail, Email = adminEmail, FirstName = "Wiktor", LastName = "Klepacz"};
         var result = await userManager.CreateAsync(adminUser, adminPassword);
         if (result.Succeeded)
         {

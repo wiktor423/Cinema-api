@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using CinemaApp.Data;
 using CinemaApp.Models;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace CinemaApp.Controllers
 {
@@ -20,11 +22,21 @@ namespace CinemaApp.Controllers
         }
 
         // GET: Sessions
-        public async Task<IActionResult> Index()
+      public async Task<IActionResult> Index(int? cinemaId)
         {
-            var cinemaContext = _context.Sessions.Include(s => s.Auditorium);
-            return View(await cinemaContext.ToListAsync());
+            var sessions = _context.Sessions
+                .Include(s => s.Auditorium)
+                .ThenInclude(a => a.Cinema)
+                .AsQueryable();
+
+            if (cinemaId.HasValue)
+            {
+                sessions = sessions.Where(s => s.Auditorium.CinemaId == cinemaId.Value);
+            }
+
+            return View(await sessions.ToListAsync());
         }
+
 
         // GET: Sessions/Details/5
         public async Task<IActionResult> Details(int? id)
@@ -46,10 +58,33 @@ namespace CinemaApp.Controllers
         }
 
         // GET: Sessions/Create
-        public IActionResult Create()
+
+        [Authorize(Roles = "Admin")]    
+        public IActionResult Create(int? cinemaId)
         {
+            if (cinemaId.HasValue)
+            {
+                var auditorium = _context.Auditoriums.FirstOrDefault(a => a.CinemaId == cinemaId.Value);
+
+                if (auditorium == null)
+                {
+                    return NotFound("No auditorium found for this cinema.");
+                }
+
+                var session = new Session
+                {
+                    AuditoriumId = auditorium.Id
+                };
+
+                ViewBag.CinemaName = auditorium.Cinema?.Name;
+                ViewBag.AuditoriumName = auditorium.Name;
+
+                return View(session);
+            }
+
+            var emptySession = new Session();
             ViewData["AuditoriumId"] = new SelectList(_context.Auditoriums, "Id", "Id");
-            return View();
+            return View(emptySession);
         }
 
         // POST: Sessions/Create
