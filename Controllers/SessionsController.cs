@@ -71,6 +71,8 @@ namespace CinemaApp.Controllers
                 var now = DateTime.Now;
                 now = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0);
 
+
+
                 if (auditorium == null)
                 {
                     return NotFound("No auditorium found for this cinema.");
@@ -102,6 +104,18 @@ namespace CinemaApp.Controllers
         {
             if (ModelState.IsValid)
             {
+                var existingSessions = await _context.Sessions
+                .Where(s => s.AuditoriumId == session.AuditoriumId)
+                .ToListAsync();
+
+                bool conflict = existingSessions.Any(s => Math.Abs((s.StartTime - session.StartTime).TotalHours) < 2);
+
+                if (conflict)
+                {
+                    ModelState.AddModelError("StartTime", "This start time conflicts with another session in the same auditorium");
+                    return View(session);
+                }
+                
                 session.StartTime = DateTime.SpecifyKind(session.StartTime, DateTimeKind.Utc);
 
                 _context.Add(session);
