@@ -5,15 +5,18 @@
 }
 
 <h1>List of Sessions</h1>
-
-<p>
+@if (User.IsInRole("Admin"))
+{
+    <p>
     <a asp-action="Create"
         asp-route-cinemaId="@Context.Request.Query["cinemaId"]"
         class="btn btn-primary">
         Create New Session
     </a>
-
 </p>
+    
+}
+
 <table class="table">
     <thead>
         <tr>
@@ -41,10 +44,21 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Auditorium.Id)
             </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a> 
+            <td>  
+                <a asp-action="Details"
+                    asp-route-id="@item.Id"
+                    asp-route-cinemaId="@Context.Request.Query["cinemaId"]"
+                    class="btn btn-info btn-sm">
+                    Details
+                </a>
+                @if(User.IsInRole("Admin")){
+                    <a asp-action="Delete"
+                        asp-route-id="@item.Id"
+                        asp-route-cinemaId="@Context.Request.Query["cinemaId"]"
+                        class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                }
             </td>
         </tr>
 }

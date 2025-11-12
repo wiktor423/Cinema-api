@@ -16,5 +16,5 @@ public class User : IdentityUser
     [Required]
     public string? LastName { get; set; }
 
-    public ICollection<Reservation> Reservations { get; set; }
+    public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
 }

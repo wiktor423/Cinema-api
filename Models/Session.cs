@@ -11,7 +11,7 @@ public class Session
     public string FilmTitle { get; set; }
     [Required]
     [Display(Name = "Start time")]
-    public DateTime StartTime { get; set; }
+    public DateTime StartTime { get; set; } 
     [Required]
     [Display(Name = "Auditorium")]
     public int AuditoriumId { get; set; }

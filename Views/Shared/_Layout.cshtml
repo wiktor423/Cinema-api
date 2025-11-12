@@ -13,7 +13,7 @@
     @inject SignInManager<CinemaApp.Models.User> SignInManager
     @inject UserManager<CinemaApp.Models.User> UserManager
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-info border-bottom box-shadow mb-3">
             <div class="container-fluid">
@@ -56,7 +56,7 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="border-top footer text-muted mt-auto">
         <div class="container">
             &copy; 2025 - Cinema App - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>

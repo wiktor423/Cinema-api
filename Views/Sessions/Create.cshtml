@@ -28,11 +28,12 @@
                 <span asp-validation-for="StartTime" class="text-danger"></span>
             </div>
 
+            <p style = "margin-bottom: 1cm;"></p>
+
             @if (Model.AuditoriumId != 0)
             {
                 <input type="hidden" asp-for="AuditoriumId" />
 
-                <p><strong>Cinema:</strong> @ViewBag.CinemaName</p>
                 <p><strong>Auditorium:</strong> @ViewBag.AuditoriumName</p>
             }
             else
@@ -46,11 +47,17 @@
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
+
+            <input type="hidden" name="cinemaId" value="@Context.Request.Query["cinemaId"]" />
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index"
+    asp-route-cinemaId="@ViewBag.CinemaId"
+    class="btn btn-secondary">
+    Back to List
+    </a>
 </div>
 

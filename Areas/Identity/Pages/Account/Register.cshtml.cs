@@ -109,6 +109,10 @@ namespace CinemaApp.Areas.Identity.Pages.Account
             [StringLength(20, MinimumLength = 3)]
             [Display(Name = "Last Name")]
             public string LastName { get; set; }
+
+            [Phone]
+            [Display(Name = "Phone number")]
+            public string PhoneNumber { get; set; }
         }
 
 
@@ -131,6 +135,7 @@ namespace CinemaApp.Areas.Identity.Pages.Account
 
                 user.FirstName = Input.FirstName;
                 user.LastName = Input.LastName;
+                user.PhoneNumber = Input.PhoneNumber;
                 
                 var result = await _userManager.CreateAsync(user, Input.Password);
 

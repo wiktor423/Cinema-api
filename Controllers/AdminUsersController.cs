@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using CinemaApp.Data;
 using CinemaApp.Models;
 using Microsoft.AspNetCore.Authorization;
-
+using Microsoft.AspNetCore.Identity;
 
 namespace CinemaApp.Controllers
 {
@@ -17,10 +17,12 @@ namespace CinemaApp.Controllers
     public class AdminUsersController : Controller
     {
         private readonly CinemaContext _context;
+        private readonly UserManager<User> _userManager;
 
-        public AdminUsersController(CinemaContext context)
+        public AdminUsersController(CinemaContext context, UserManager<User> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: AdminUsers
@@ -78,6 +80,7 @@ namespace CinemaApp.Controllers
             }
 
             var user = await _context.Users.FindAsync(id);
+
             if (user == null)
             {
                 return NotFound();
@@ -90,35 +93,41 @@ namespace CinemaApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("FirstName,LastName,Id,UserName,NormalizedUserName,Email,NormalizedEmail,EmailConfirmed,PasswordHash,SecurityStamp,ConcurrencyStamp,PhoneNumber,PhoneNumberConfirmed,TwoFactorEnabled,LockoutEnd,LockoutEnabled,AccessFailedCount")] User user)
+        public async Task<IActionResult> Edit([Bind("Id,FirstName,LastName,Email,PhoneNumber")] User user)
         {
-            if (id != user.Id)
+            if (!ModelState.IsValid)
             {
-                return NotFound();
+                foreach (var entry in ModelState)
+                    {
+                        foreach (var error in entry.Value.Errors)
+                        {
+                            Console.WriteLine($"Field: {entry.Key}, Error: {error.ErrorMessage}");
+                        }
+                    }
+                return View(user);
             }
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(user);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!UserExists(user.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
+            var existingUser = await _userManager.FindByIdAsync(user.Id);
+            if (existingUser == null)
+                return NotFound();
+
+            existingUser.FirstName = user.FirstName;
+            existingUser.LastName = user.LastName;
+            existingUser.Email = user.Email;
+            existingUser.PhoneNumber = user.PhoneNumber;
+
+            var result = await _userManager.UpdateAsync(existingUser);
+
+            if (result.Succeeded)
                 return RedirectToAction(nameof(Index));
-            }
+
+            foreach (var error in result.Errors)
+                ModelState.AddModelError(string.Empty, error.Description);
+
             return View(user);
         }
+
+
 
         // GET: AdminUsers/Delete/5
         public async Task<IActionResult> Delete(string id)
