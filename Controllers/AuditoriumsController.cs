@@ -29,6 +29,20 @@ public class AuditoriumsController : Controller
             .ThenBy(s => s.Ycoodinate) 
             .ToList();
 
-        return View(seats);
+        var reservedSeats = _context.Reservations
+            .Where(r => r.SessionId == SessionId) 
+            .Select(r => r.SeatId) 
+            .ToHashSet();
+
+        var seatViewModel = seats.Select(s => new SeatView
+        {
+            Id = s.Id, 
+            Xcoordinate = s.Xcoordinate, 
+            Ycoordinate = s.Ycoodinate, 
+            IsReserved = reservedSeats.Contains(s.Id)
+
+        }).ToList();
+
+        return View(seatViewModel);
     }
 }

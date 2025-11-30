@@ -38,6 +38,28 @@ public static class SeedData
 
             context.Auditoriums.AddRange(auditoriums);
             context.SaveChanges();
-        }
+
+            foreach(var auditorium in auditoriums)
+            {
+                var seats = new List<Seat>(); 
+
+                for(int row = 1; row <= auditorium.RowNum; row++)
+                {
+                    for(int col = 1; col <= auditorium.SeatsPerRow; col++)
+                    {
+                        seats.Add(new Seat
+                        {
+                            Xcoordinate = col, 
+                            Ycoodinate = row, 
+                            AuditoriumId = auditorium.Id
+                        });
+                    }
+                }
+
+                context.Seats.AddRange(seats);
+
+            }
+            context.SaveChanges();
+        } 
     }
 }

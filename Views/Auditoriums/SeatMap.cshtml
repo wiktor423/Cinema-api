@@ -1,0 +1,31 @@
+@model List<CinemaApp.Models.SeatView>
+
+<h2>Auditorium Map</h2>
+
+<table>
+    @for (int y = 1; y <= Model.Max(s => s.Ycoordinate); y++)
+    {
+        <tr>
+            @for (int x = 1; x <= Model.Max(s => s.Xcoordinate); x++)
+            {
+                var seat = Model.FirstOrDefault(s => s.Xcoordinate == x && s.Ycoordinate == y);
+                if (seat != null)
+                {
+                    var color = seat.IsReserved ? "red" : "green";
+                    <td style="width:40px; height:40px; background-color:@color; text-align:center; border:1px solid black;">
+                        @seat.Id
+                    </td>
+                }
+                else
+                {
+                    <td style="width:40px; height:40px;"></td>
+                }
+            }
+        </tr>
+    }
+</table>
+
+<style>
+    table { border-collapse: collapse; margin: 20px 0; }
+    td { cursor: default; }
+</style>
