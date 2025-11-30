@@ -24,7 +24,6 @@ public class AuditoriumsController : Controller
     {
         var seats = _context.Seats 
             .Where(s => s.AuditoriumId == AuditoriumId) 
-            .Where(s => s.Reservations.Any(r => r.SessionId == SessionId)) 
             .OrderBy(s => s.Xcoordinate) 
             .ThenBy(s => s.Ycoodinate) 
             .ToList();
