@@ -416,6 +416,6 @@ C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\CinemaApp.pd
 C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\CinemaApp.genruntimeconfig.cache
 C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\ref\CinemaApp.dll
 C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\compressed\n7aenk2d0d-{0}-ndj3dvw486-ndj3dvw486.gz
-C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\compressed\sb2ej586e5-{0}-i3eetdyhcz-i3eetdyhcz.gz
 C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\compressed\jp556hyvx6-{0}-y64v0xk9wl-y64v0xk9wl.gz
 C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\compressed\zypmaotmrq-{0}-y64v0xk9wl-y64v0xk9wl.gz
+C:\Users\Wiktor\Documents\CS_Sem_7\EGUI\CinemaApp\obj\Debug\net10.0\compressed\sb2ej586e5-{0}-mlyhr8h291-mlyhr8h291.gz

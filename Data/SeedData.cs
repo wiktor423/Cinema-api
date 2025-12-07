@@ -27,9 +27,9 @@ public static class SeedData
 
             var auditoriums = new[]
             {
-                new Auditorium {Name = "Kino Femina - Auditorium", RowNum = 5, SeatsPerRow = 10, CinemaId = cinemas[0].Id},
-                new Auditorium {Name = "Kino Luna - Auditorium",   RowNum = 6, SeatsPerRow = 10, CinemaId = cinemas[1].Id},
-                new Auditorium {Name = "Kino Muranów - Auditorium", RowNum = 4, SeatsPerRow = 10, CinemaId = cinemas[2].Id}
+                new Auditorium {Name = "Kino Femina - Auditorium", RowNum = 5, SeatsPerRow = 10, CinemaId = cinemas[0].Id, Cinema = cinemas[0]},
+                new Auditorium {Name = "Kino Luna - Auditorium",   RowNum = 6, SeatsPerRow = 10, CinemaId = cinemas[1].Id, Cinema = cinemas[1]},
+                new Auditorium {Name = "Kino Muranów - Auditorium", RowNum = 4, SeatsPerRow = 10, CinemaId = cinemas[2].Id, Cinema = cinemas[2]}
             };
 
             cinemas[0].Auditorium = auditoriums[0]; 

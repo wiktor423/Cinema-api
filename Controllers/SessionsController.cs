@@ -72,7 +72,6 @@ namespace CinemaApp.Controllers
                 now = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0);
 
 
-
                 if (auditorium == null)
                 {
                     return NotFound("No auditorium found for this cinema.");
@@ -81,7 +80,8 @@ namespace CinemaApp.Controllers
                 var session = new Session
                 {
                     AuditoriumId = auditorium.Id,
-                    StartTime = now
+                    StartTime = now, 
+                    Auditorium = auditorium
                 };
 
                 ViewBag.CinemaName = auditorium.Cinema?.Name;

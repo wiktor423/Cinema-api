@@ -1,7 +1,5 @@
 @model List<CinemaApp.Models.SeatView>
 
-<h2>Auditorium</h2>
-
 <table>
     @for (int y = 1; y <= Model.Max(s => s.Ycoordinate); y++)
     {
@@ -9,11 +7,24 @@
             @for (int x = 1; x <= Model.Max(s => s.Xcoordinate); x++)
             {
                 var seat = Model.FirstOrDefault(s => s.Xcoordinate == x && s.Ycoordinate == y);
-                if (seat != null)
+                 if (seat != null)
                 {
                     var color = seat.IsReserved ? "rgb(255, 70, 72)" : "rgb(91, 185, 97)";
-                    <td style="width:60px; height:60px; background-color:@color; text-align:center; border:1px solid black;">
-                        (@seat.Xcoordinate,@seat.Ycoordinate)
+
+                    <td style="width:80px; height:80px; background-color:@color; text-align:center; border:1px solid black;">
+                        @if (!seat.IsReserved)
+                        {
+                            <a asp-controller="Reservations"
+                            asp-action="Create"
+                            asp-route-seat_Id="@seat.Id"
+                            asp-route-session_Id="@ViewBag.SessionId">
+                                <img src="~/img/chair.png" width="40" height="40" />
+                            </a>
+                        }
+                        else
+                        {
+                            <img src="~/img/chair.png" width="40" height="40" />
+                        }
                     </td>
                 }
                 else
@@ -31,7 +42,7 @@
         margin-left: auto;  
         margin-right: auto; 
         border-collapse: collapse;
-        margin-top: 100px;
+        margin-top: 150px;
         margin-bottom: 20px;
     }
     td { cursor: default; }

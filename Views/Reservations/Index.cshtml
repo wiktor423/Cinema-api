@@ -1,0 +1,31 @@
+@model List<CinemaApp.Models.Reservation>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>List of reservations</h1>
+
+<h2>My Reservations</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Seat</th>
+            <th>Session</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Session.Auditorium.Cinema.Name</td>
+                <td>@r.Seat.Xcoordinate</td>
+                <td>@r.Session.FilmTitle</td>
+                <td>@r.Session.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>

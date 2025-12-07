@@ -39,8 +39,9 @@ public class AuditoriumsController : Controller
             Xcoordinate = s.Xcoordinate, 
             Ycoordinate = s.Ycoodinate, 
             IsReserved = reservedSeats.Contains(s.Id)
-
         }).ToList();
+
+        ViewBag.SessionId = SessionId;
 
         return View(seatViewModel);
     }

@@ -13,6 +13,7 @@
     @inject SignInManager<CinemaApp.Models.User> SignInManager
     @inject UserManager<CinemaApp.Models.User> UserManager
 </head>
+
 <body class="d-flex flex-column min-vh-100">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-info border-bottom box-shadow mb-3">
@@ -33,6 +34,11 @@
                         @if(User.IsInRole("Admin")){
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="AdminUsers" asp-action="Index">User base</a>
+                            </li>
+                        }
+                        @if (User.Identity.IsAuthenticated){
+                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Reservations" asp-action="Index">My Reservations</a>
                             </li>
                         }
                         <ul class="navbar-nav ms-auto">
