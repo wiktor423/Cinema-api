@@ -71,17 +71,22 @@ namespace CinemaApp.Data
             .HasForeignKey(r => r.SeatId)
             .OnDelete(DeleteBehavior.Cascade);
 
-            //A seat can be reserved only once per session    
-            builder.Entity<Reservation>()
-            .HasIndex(r => new { r.SessionId, r.SeatId })
-            .IsUnique();
-
+            
             //User 1:N Reservations
             builder.Entity<User>()
             .HasMany(u => u.Reservations)
             .WithOne(r => r.User)
             .HasForeignKey(r => r.UserId)
             .OnDelete(DeleteBehavior.Cascade);
+
+            //A seat can be reserved only once per session    
+            builder.Entity<Reservation>()
+            .HasIndex(r => new { r.SessionId, r.SeatId })
+            .IsUnique();
+
+            builder.Entity<Reservation>()
+            .Property<uint>("xmin")
+            .IsRowVersion();
         }
     }
 }

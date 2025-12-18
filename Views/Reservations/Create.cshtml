@@ -13,17 +13,16 @@
 
     <dl class="row">
         <dt class="col-sm-3">Seat</dt>
-        <dd class="col-sm-9">@Model.SeatId</dd>
+        <dd class="col-sm-9">(@Model.Seat.Xcoordinate, @Model.Seat.Ycoordinate)</dd>
 
         <dt class="col-sm-3">Session</dt>
-        <dd class="col-sm-9">@Model.SessionId</dd>
+        <dd class="col-sm-9">@Model.Session.FilmTitle</dd>
 
         <dt class="col-sm-3">User</dt>
-        <dd class="col-sm-9">@Model.UserId</dd>
+        <dd class="col-sm-9">@Model.User.Email</dd>
     </dl>
 
     <form asp-action="Create" method="post">
-        @* Important: keep the real data in hidden inputs *@
         <input type="hidden" asp-for="SeatId" />
         <input type="hidden" asp-for="SessionId" />
         <input type="hidden" asp-for="UserId" />

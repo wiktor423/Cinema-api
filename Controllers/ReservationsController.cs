@@ -9,6 +9,7 @@ using CinemaApp.Data;
 using CinemaApp.Models;
 using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Identity;
+using Npgsql;
 
 
 namespace CinemaApp.Controllers; 
@@ -31,6 +32,7 @@ public class ReservationsController : Controller
         var reservations = _context.Reservations 
             .Include(r => r.Session) 
             .Include(r => r.Seat) 
+            .Include(r => r.Session.Auditorium.Cinema)
             .Where(r => r.UserId == userId) 
             .ToList();
 
@@ -40,7 +42,7 @@ public class ReservationsController : Controller
     public IActionResult SelectSeat()
     {
         return View();
-    }
+    }   
     public IActionResult Create(int seat_Id, int session_Id)
     {   
         var session = _context.Sessions.FirstOrDefault(s => s.Id == session_Id);
@@ -68,15 +70,93 @@ public class ReservationsController : Controller
     }
 
     [HttpPost]
-    public IActionResult Create(Reservation reservation)
+    public async Task<IActionResult> Create(Reservation reservation)
     {
-        if(!ModelState.IsValid) return View("Confirm", reservation); 
+        if(!ModelState.IsValid) return View("Confirm", reservation);
 
-        _context.Reservations.Add(reservation); 
-        _context.SaveChanges();
+        try
+        {
+            _context.Reservations.Add(reservation); 
+            await _context.SaveChangesAsync();
+            return RedirectToAction("Success");
+        }
 
-        return RedirectToAction("Success");
+        catch (DbUpdateException ex)
+        {
+            if(ex.InnerException is Npgsql.PostgresException pgEx && pgEx.SqlState == "23505")
+            ModelState.AddModelError("", "Sorry, this seat was just reserved");
+
+            return View("ConcurrencyError", reservation);
+        }
     }
+
+
+
+    // GET:  Reservations/Delete/5
+    public async Task<IActionResult> Delete(int?  id, bool? concurrencyError)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var reservation = await _context. Reservations
+            .Include(r => r.Session)
+            .Include(r => r.Seat)
+            .FirstOrDefaultAsync(r => r.Id == id);
+
+        if (reservation == null)
+        {
+            if (concurrencyError.GetValueOrDefault())
+            {
+                return RedirectToAction(nameof(Index));
+            }
+            return NotFound();
+        }
+
+    
+        var xmin = _context.Entry(reservation).Property<uint>("xmin").CurrentValue;
+        ViewData["RowVersion"] = xmin;
+
+        if (concurrencyError.GetValueOrDefault())
+        {
+            ViewData["ConcurrencyErrorMessage"] = "The record you tried to delete was modified by another user. ";
+        }
+
+        return View(reservation);
+    }
+
+    // POST: Reservations/Delete/5
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id, uint rowVersion)
+    {
+        var reservation = await _context.Reservations.FindAsync(id);
+
+        if (reservation == null)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
+        _context.Entry(reservation).Property<uint>("xmin").OriginalValue = rowVersion;
+
+        try
+        {
+            _context. Reservations.Remove(reservation);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return RedirectToAction(nameof(Delete), new
+            {
+                id = id,
+                concurrencyError = true
+            });
+        }
+    }
+
+
 
     public IActionResult Success()
     {

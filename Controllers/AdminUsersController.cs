@@ -85,83 +85,123 @@ namespace CinemaApp.Controllers
             {
                 return NotFound();
             }
-            return View(user);
+
+            var viewModel = new EditUserViewModel
+            {
+                Id = user.Id,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                Email = user.Email,
+                PhoneNumber = user.PhoneNumber,
+                ConcurrencyStamp = user.ConcurrencyStamp 
+            };
+
+            return View(viewModel);
         }
 
         // POST: AdminUsers/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit([Bind("Id,FirstName,LastName,Email,PhoneNumber")] User user)
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+
+    public async Task<IActionResult> Edit(EditUserViewModel model)
+{
+    if (!ModelState. IsValid)
+    {
+        return View(model);
+    }
+
+    var existingUser = await _userManager.FindByIdAsync(model.Id);
+    if (existingUser == null)
+        return NotFound();
+
+    if (existingUser.ConcurrencyStamp != model.ConcurrencyStamp)
+    {
+        return RedirectToAction("ConcurrencyError");
+    }
+
+    existingUser.FirstName = model.FirstName;
+    existingUser.LastName = model.LastName;
+    existingUser.Email = model. Email;
+    existingUser.PhoneNumber = model.PhoneNumber;
+
+    var result = await _userManager.UpdateAsync(existingUser);
+
+    if (!result. Succeeded)
+    {
+        foreach (var error in result. Errors)
+            ModelState.AddModelError("", error. Description);
+        
+        return View(model);
+    }
+    
+    return RedirectToAction(nameof(Index));
+}
+
+
+// GET: AdminUsers/Delete/5
+public async Task<IActionResult> Delete(string id)
+{
+    if (id == null)
+    {
+        return NotFound();
+    }
+
+    var user = await _context.Users
+        .AsNoTracking()
+        .FirstOrDefaultAsync(m => m.Id == id);
+
+    if (user == null)
+    {
+        return NotFound();
+    }
+
+    return View(user);
+}
+
+// POST: AdminUsers/Delete/5
+[HttpPost, ActionName("Delete")]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> DeleteConfirmed(string id, string concurrencyStamp)
+{
+    var user = await _context.Users. FindAsync(id);
+
+    if (user == null)
+    {
+        return RedirectToAction(nameof(ConcurrencyDelete));
+    }
+
+    if (user.ConcurrencyStamp != concurrencyStamp)
+    {
+        return RedirectToAction(nameof(ConcurrencyDelete));
+    }
+
+    var result = await _userManager. DeleteAsync(user);
+
+    if (!result.Succeeded)
+    {
+        if (result.Errors.Any(e => e.Code == "ConcurrencyFailure"))
         {
-            if (!ModelState.IsValid)
-            {
-                foreach (var entry in ModelState)
-                    {
-                        foreach (var error in entry.Value.Errors)
-                        {
-                            Console.WriteLine($"Field: {entry.Key}, Error: {error.ErrorMessage}");
-                        }
-                    }
-                return View(user);
-            }
-
-            var existingUser = await _userManager.FindByIdAsync(user.Id);
-            if (existingUser == null)
-                return NotFound();
-
-            existingUser.FirstName = user.FirstName;
-            existingUser.LastName = user.LastName;
-            existingUser.Email = user.Email;
-            existingUser.PhoneNumber = user.PhoneNumber;
-
-            var result = await _userManager.UpdateAsync(existingUser);
-
-            if (result.Succeeded)
-                return RedirectToAction(nameof(Index));
-
-            foreach (var error in result.Errors)
-                ModelState.AddModelError(string.Empty, error.Description);
-
-            return View(user);
+            return RedirectToAction(nameof(ConcurrencyDelete));
         }
 
+        TempData["Error"] = string.Join(", ", result. Errors.Select(e => e.Description));
+        return RedirectToAction(nameof(Index));
+    }
 
+    return RedirectToAction(nameof(Index));
+}
 
-        // GET: AdminUsers/Delete/5
-        public async Task<IActionResult> Delete(string id)
+        public IActionResult ConcurrencyError()
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var user = await _context.Users
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (user == null)
-            {
-                return NotFound();
-            }
-
-            return View(user);
+            return View();
         }
 
-        // POST: AdminUsers/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(string id)
+        public IActionResult ConcurrencyDelete()
         {
-            var user = await _context.Users.FindAsync(id);
-            if (user != null)
-            {
-                _context.Users.Remove(user);
-            }
-
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return View();
         }
-
         private bool UserExists(string id)
         {
             return _context.Users.Any(e => e.Id == id);

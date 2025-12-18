@@ -6,14 +6,14 @@
 
 <h1>List of reservations</h1>
 
-<h2>My Reservations</h2>
 
 <table class="table">
     <thead>
         <tr>
-            <th>Seat</th>
+            <th>Cinema</th>
             <th>Session</th>
             <th>Date</th>
+            <th>Seat</th>
         </tr>
     </thead>
 
@@ -22,9 +22,16 @@
         {
             <tr>
                 <td>@r.Session.Auditorium.Cinema.Name</td>
-                <td>@r.Seat.Xcoordinate</td>
                 <td>@r.Session.FilmTitle</td>
                 <td>@r.Session.StartTime.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>(@r.Seat.Xcoordinate, @r.Seat.Ycoordinate)</td>
+                <td>
+                     <a asp-action="Delete"
+                        asp-route-id="@r.Id"
+                        class="btn btn-danger btn-sm">
+                        Cancel
+                    </a>
+                </td>
             </tr>
         }
     </tbody>

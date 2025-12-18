@@ -25,7 +25,7 @@ public class AuditoriumsController : Controller
         var seats = _context.Seats 
             .Where(s => s.AuditoriumId == AuditoriumId) 
             .OrderBy(s => s.Xcoordinate) 
-            .ThenBy(s => s.Ycoodinate) 
+            .ThenBy(s => s.Ycoordinate) 
             .ToList();
 
         var reservedSeats = _context.Reservations
@@ -37,7 +37,7 @@ public class AuditoriumsController : Controller
         {
             Id = s.Id, 
             Xcoordinate = s.Xcoordinate, 
-            Ycoordinate = s.Ycoodinate, 
+            Ycoordinate = s.Ycoordinate, 
             IsReserved = reservedSeats.Contains(s.Id)
         }).ToList();
 

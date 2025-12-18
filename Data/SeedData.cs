@@ -50,7 +50,7 @@ public static class SeedData
                         seats.Add(new Seat
                         {
                             Xcoordinate = col, 
-                            Ycoodinate = row, 
+                            Ycoordinate = row, 
                             AuditoriumId = auditorium.Id
                         });
                     }
