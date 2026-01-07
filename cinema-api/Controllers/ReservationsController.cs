@@ -11,7 +11,6 @@ using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Identity;
 using Npgsql;
 
-
 namespace CinemaApp.Controllers; 
 
 public class ReservationsController : Controller

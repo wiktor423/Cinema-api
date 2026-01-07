@@ -1,0 +1,87 @@
+import { useState, useEffect } from "react";
+import { useParams, Link } from "react-router-dom";
+import api from "../api";
+
+const Sessions = () => {
+  const { id } = useParams(); 
+  const [sessions, setSessions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchSessions = async () => {
+      try {
+        const response = await api.get(`/cinemas/${id}/sessions`);
+        setSessions(response.data);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load sessions");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSessions();
+  }, [id]);
+
+  const handleDelete = async (sessionId) => {
+  if (!window.confirm("Are you sure you want to delete this session?")) return;
+
+  try {
+    await api.delete(`/sessions/${sessionId}`);
+
+    setSessions(prev =>
+      prev.filter(session => session.id !== sessionId)
+    );
+  } catch (err) {
+    alert("Failed to delete session");
+    console.error(err);
+  }
+};
+
+
+  if (loading) return <p>Loading sessions...</p>;
+  if (error) return <p>{error}</p>;
+  if (sessions.length === 0) return <p>No sessions found.</p>;
+
+  return (
+    <div>
+      <h2>Sessions for Cinema #{id}</h2>
+
+      <ul className="list-group">
+        {sessions.map((session) => (
+          <li
+            key={session.id}
+            className="list-group-item d-flex justify-content-between align-items-center"
+          >
+            <div>
+              <strong>{session.filmTitle}</strong> —{" "}
+              {new Date(session.startTime).toLocaleString()}
+            </div>
+
+            <button
+              className="btn btn-danger btn-sm"
+              onClick={() => handleDelete(session.id)}
+            >
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <br />
+
+      <div className="col-12">
+        <Link
+          to={`/cinemas/${id}/create-session`}
+          className="btn btn-primary"
+        >
+          Create a new Session
+        </Link>
+      </div>
+    </div>
+  );
+
+};
+
+export default Sessions;

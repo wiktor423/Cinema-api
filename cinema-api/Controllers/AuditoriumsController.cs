@@ -43,6 +43,6 @@ public class AuditoriumsController : Controller
 
         ViewBag.SessionId = SessionId;
 
-        return View(seatViewModel);
+        return Ok(seatViewModel);
     }
 }

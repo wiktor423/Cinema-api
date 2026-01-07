@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Wiktor\\Documents\\CS_Sem_7\\EGUI\\CinemaApp\\CinemaApp.csproj": {}
+    "\\\\wsl.localhost\\Ubuntu\\home\\wiktor\\projects\\react\\CinemaApp\\CinemaApp.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Wiktor\\Documents\\CS_Sem_7\\EGUI\\CinemaApp\\CinemaApp.csproj": {
+    "\\\\wsl.localhost\\Ubuntu\\home\\wiktor\\projects\\react\\CinemaApp\\CinemaApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Wiktor\\Documents\\CS_Sem_7\\EGUI\\CinemaApp\\CinemaApp.csproj",
+        "projectUniqueName": "\\\\wsl.localhost\\Ubuntu\\home\\wiktor\\projects\\react\\CinemaApp\\CinemaApp.csproj",
         "projectName": "CinemaApp",
-        "projectPath": "C:\\Users\\Wiktor\\Documents\\CS_Sem_7\\EGUI\\CinemaApp\\CinemaApp.csproj",
+        "projectPath": "\\\\wsl.localhost\\Ubuntu\\home\\wiktor\\projects\\react\\CinemaApp\\CinemaApp.csproj",
         "packagesPath": "C:\\Users\\Wiktor\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Wiktor\\Documents\\CS_Sem_7\\EGUI\\CinemaApp\\obj\\",
+        "outputPath": "\\\\wsl.localhost\\Ubuntu\\home\\wiktor\\projects\\react\\CinemaApp\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Wiktor\\AppData\\Roaming\\NuGet\\NuGet.Config"
