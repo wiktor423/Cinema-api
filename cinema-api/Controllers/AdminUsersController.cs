@@ -26,7 +26,6 @@ namespace CinemaApp.Controllers
             _userManager = userManager;
         }
 
-        // GET: api/AdminUsers
         [HttpGet("getusers")]
         public async Task<IActionResult> GetUsers()
         {
@@ -42,7 +41,7 @@ namespace CinemaApp.Controllers
             return Ok(users);
         }
 
-        // GET: api/AdminUsers/5
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetUserDetails(string id)
         {
@@ -61,21 +60,7 @@ namespace CinemaApp.Controllers
             return Ok(model);
         }
 
-        // POST: api/AdminUsers
-        // [HttpPost]
-        // public async Task<IActionResult> CreateUser([FromBody] User user)
-        // {
-        //     if (!ModelState.IsValid) return BadRequest(ModelState);
 
-        //     if (result.Succeeded)
-        //     {
-        //         return CreatedAtAction(nameof(GetUserDetails), new { id = user.Id }, user);
-        //     }
-
-        //     return BadRequest(result.Errors);
-        // }
-
-        // PUT: api/AdminUsers/5
         [HttpPut("{id}")]
         public async Task<IActionResult> EditUser(string id, [FromBody] EditUserViewModel model)
         {
@@ -84,7 +69,6 @@ namespace CinemaApp.Controllers
             var existingUser = await _userManager.FindByIdAsync(model.Id);
             if (existingUser == null) return NotFound();
 
-            // TASK 3: Parallelism check
             if (existingUser.ConcurrencyStamp != model.ConcurrencyStamp)
             {
                 return Conflict(new { message = "This profile was modified by another admin. Please refresh." });
@@ -102,7 +86,7 @@ namespace CinemaApp.Controllers
             return Ok(new { message = "Update successful" });
         }
 
-        // DELETE: api/AdminUsers/5
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteUser(string id, [FromQuery] string concurrencyStamp)
         {
