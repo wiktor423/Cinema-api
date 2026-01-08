@@ -1,7 +1,6 @@
 import 'bootstrap/dist/css/bootstrap.min.css'; 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-// Pages
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -9,9 +8,8 @@ import Cinemas from './pages/Cinemas';
 import Sessions from './pages/Sessions';
 import CreateSession from "./pages/CreateSession";
 import UserList from "./pages/UserList";
-import UserEdit from "./pages/UserEdit"; // IMPORT THE NEW PAGE
+import UserEdit from "./pages/UserEdit"; 
 
-// Components & Context
 import { AuthProvider } from "./context/AuthContext";
 import RoleProtectedRoute from "./components/RoleProtectedRoute";
 import Navbar from "./components/Navbar";

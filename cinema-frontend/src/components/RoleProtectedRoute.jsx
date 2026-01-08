@@ -12,7 +12,7 @@ const RoleProtectedRoute = ({ roles, children }) => {
   if (!roles.some(r => user.roles.includes(r))) {
     return <Navigate to="/" replace />;
   }
-
+  
   return children; 
 };
 

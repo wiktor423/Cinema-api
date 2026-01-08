@@ -18,7 +18,6 @@ const Navbar = () => {
         <Link className="navbar-brand" to="/">CinemaApp</Link>
         <div className="navbar-nav">
           <Link className="nav-link" to="/">Home</Link>
-          <Link className="nav-link" to="/cinemas">Cinemas</Link>
 
           {!user.isAuthenticated && (
             <>
@@ -29,6 +28,7 @@ const Navbar = () => {
 
           {user.isAuthenticated && (
             <>
+              <Link className="nav-link" to="/cinemas">Cinemas</Link>
               {user.roles.includes("Admin") && (
                 <Link className="nav-link" to="/users">Users</Link>
               )}
