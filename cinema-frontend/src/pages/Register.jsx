@@ -38,6 +38,9 @@ const Register = () => {
                     <input className="form-control" type="password" placeholder="Password" onChange={e => setUser({...user, password: e.target.value})} />
                 </div>
                 <div className="col-12">
+                    <input className="form-control" type="tel" placeholder="Phone Number" onChange={e => setUser({...user, phoneNumber: e.target.value})} />
+                </div>
+                <div className="col-12">
                     <button type="submit" className="btn btn-primary">Register</button>
                 </div>
             </form>

@@ -34,7 +34,8 @@ public class AuthController : ControllerBase
             UserName = dto.Email,
             FirstName = dto.FirstName,
             LastName = dto.LastName, 
-            Email = dto.Email
+            Email = dto.Email,
+            PhoneNumber  = dto.PhoneNumber
         };
 
         var result = await _userManager.CreateAsync(user, dto.Password); 
