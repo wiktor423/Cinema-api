@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom"; // Removed useNavigate as it wasn't used
+import { Link } from "react-router-dom"; 
 import api from '../api';
 
 const UserList = () => {

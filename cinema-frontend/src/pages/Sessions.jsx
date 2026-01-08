@@ -1,12 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 import { useParams, Link } from "react-router-dom";
+import RoleProtectedRoute from "../components/RoleProtectedRoute";
 import api from "../api";
 
 const Sessions = () => {
   const { id } = useParams(); 
+  const { user } = useContext(AuthContext);
+
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const isAdmin = user && user.roles.includes("Admin");
 
   useEffect(() => {
     const fetchSessions = async () => {
@@ -58,27 +64,30 @@ const Sessions = () => {
               <strong>{session.filmTitle}</strong> —{" "}
               {new Date(session.startTime).toLocaleString()}
             </div>
-
-            <button
+            {isAdmin &&(
+                <button
               className="btn btn-danger btn-sm"
               onClick={() => handleDelete(session.id)}
             >
               Delete
             </button>
+            )}
           </li>
         ))}
       </ul>
 
       <br />
 
-      <div className="col-12">
-        <Link
-          to={`/cinemas/${id}/create-session`}
-          className="btn btn-primary"
-        >
-          Create a new Session
-        </Link>
-      </div>
+      {isAdmin && (
+        <div className="col-12">
+          <Link
+            to={`/cinemas/${id}/create-session`}
+            className="btn btn-primary"
+          >
+            Create a new Session
+          </Link>
+        </div>
+      )}
     </div>
   );
 

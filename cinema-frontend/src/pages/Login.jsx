@@ -7,7 +7,7 @@ const Login = () => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState(null);
   
-  // Get fetchUser from context to update the Navbar state after login
+
   const { fetchUser } = useContext(AuthContext); 
   const navigate = useNavigate();
 

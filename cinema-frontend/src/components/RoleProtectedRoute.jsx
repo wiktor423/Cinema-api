@@ -13,7 +13,7 @@ const RoleProtectedRoute = ({ roles, children }) => {
     return <Navigate to="/" replace />;
   }
 
-  return children; // allowed → render page
+  return children; 
 };
 
 export default RoleProtectedRoute;

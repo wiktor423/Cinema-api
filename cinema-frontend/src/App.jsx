@@ -23,16 +23,12 @@ function App() {
         <Navbar/>
         <div className="container mt-4">
           <Routes>
-            {/* Public Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/cinemas" element={<Cinemas />} />
             <Route path="/cinemas/:id/sessions" element={<Sessions />} />
             
-            {/* Protected Routes (Admin Only) */}
-            
-            {/* 1. User List */}
             <Route
               path="/users" 
               element={
@@ -42,7 +38,6 @@ function App() {
               }
             />
 
-            {/* 2. User Edit (New) */}
             <Route
               path="/users/edit/:id"
               element={
@@ -52,7 +47,6 @@ function App() {
               }
             />
 
-            {/* 3. Create Session */}
             <Route 
               path="/cinemas/:id/create-session" 
               element={
@@ -61,7 +55,6 @@ function App() {
                  </RoleProtectedRoute>
               } 
             />
-
           </Routes>
         </div>
       </Router>

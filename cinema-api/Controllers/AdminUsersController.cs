@@ -34,10 +34,10 @@ namespace CinemaApp.Controllers
             {
                 Id = u.Id,
                 FirstName = u.FirstName, 
-                LastName = u.Lastname, 
+                LastName = u.LastName, 
                 Email = u.Email, 
                 ConcurrencyStamp = u.ConcurrencyStamp
-            }).ToListAsync;
+            }).ToListAsync();
 
             return Ok(users);
         }
@@ -62,18 +62,18 @@ namespace CinemaApp.Controllers
         }
 
         // POST: api/AdminUsers
-        [HttpPost]
-        public async Task<IActionResult> CreateUser([FromBody] User user)
-        {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+        // [HttpPost]
+        // public async Task<IActionResult> CreateUser([FromBody] User user)
+        // {
+        //     if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            if (result.Succeeded)
-            {
-                return CreatedAtAction(nameof(GetUserDetails), new { id = user.Id }, user);
-            }
+        //     if (result.Succeeded)
+        //     {
+        //         return CreatedAtAction(nameof(GetUserDetails), new { id = user.Id }, user);
+        //     }
 
-            return BadRequest(result.Errors);
-        }
+        //     return BadRequest(result.Errors);
+        // }
 
         // PUT: api/AdminUsers/5
         [HttpPut("{id}")]
