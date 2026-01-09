@@ -21,8 +21,8 @@ const Login = () => {
 
     try {
       await api.post("/auth/login", formData);
-
       await fetchUser();
+      
       navigate("/");
       
     } catch (err) {

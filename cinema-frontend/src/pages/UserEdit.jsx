@@ -45,6 +45,7 @@ const UserEdit = () => {
         try {
             await api.put(`/adminusers/${id}`, formData);
             navigate("/users"); 
+            
         } catch (err) {
             if (err.response && err.response.status === 409) {
                 setConcurrencyError(true);
@@ -71,7 +72,6 @@ const UserEdit = () => {
                 <div className="alert alert-warning">
                     <p>
                         <strong>Conflict Detected:</strong> Someone else modified this user while you were editing. 
-                        Your changes cannot be saved to prevent overwriting their work.
                     </p>
                     <button onClick={handleReload} className="btn btn-warning">
                         Reload Updated Data
