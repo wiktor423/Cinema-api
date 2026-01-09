@@ -9,6 +9,8 @@ using CinemaApp.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using System.Data.Common;
+using System.Data;
+using System.Security.Cryptography.X509Certificates;
 
 namespace CinemaApp.Controllers
 {
@@ -60,31 +62,37 @@ namespace CinemaApp.Controllers
             return Ok(model);
         }
 
+    [HttpPut("{id}")]
+    public async Task<IActionResult> EditUser(string id, [FromBody] EditUserViewModel model)
+    {
+        if (id != model.Id) return BadRequest("ID Mismatch");
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> EditUser(string id, [FromBody] EditUserViewModel model)
+        var existingUser = await _context.Users. FindAsync(model. Id);
+        if (existingUser == null) return NotFound();
+
+        // Set the original value for concurrency check
+        _context.Entry(existingUser).Property(x => x.ConcurrencyStamp).OriginalValue = model.ConcurrencyStamp;
+
+        // Update the properties
+        existingUser.FirstName = model.FirstName;
+        existingUser.LastName = model.LastName;
+        existingUser. Email = model.Email;
+        existingUser.PhoneNumber = model.PhoneNumber;
+        
+        // Generate a new concurrency stamp manually
+        existingUser.ConcurrencyStamp = Guid.NewGuid().ToString();
+
+        try
         {
-            if (id != model.Id) return BadRequest("ID Mismatch");
-
-            var existingUser = await _userManager.FindByIdAsync(model.Id);
-            if (existingUser == null) return NotFound();
-
-            if (existingUser.ConcurrencyStamp != model.ConcurrencyStamp)
-            {
-                return Conflict(new { message = "This profile was modified by another admin. Please refresh." });
-            }
-
-            existingUser.FirstName = model.FirstName;
-            existingUser.LastName = model.LastName;
-            existingUser.Email = model.Email;
-            existingUser.PhoneNumber = model.PhoneNumber;
-
-            var result = await _userManager.UpdateAsync(existingUser);
-
-            if (!result.Succeeded) return BadRequest(result.Errors);
-            
-            return Ok(new { message = "Update successful" });
+            await _context.SaveChangesAsync(); // Use DbContext directly, not UserManager
         }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict(new { message = "Concurrent update of the user.  Please refresh." });
+        }
+
+        return Ok(new { message = "Update successful" });
+    }
 
 
         [HttpDelete("{id}")]
