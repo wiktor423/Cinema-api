@@ -70,21 +70,18 @@ namespace CinemaApp.Controllers
         var existingUser = await _context.Users. FindAsync(model. Id);
         if (existingUser == null) return NotFound();
 
-        // Set the original value for concurrency check
         _context.Entry(existingUser).Property(x => x.ConcurrencyStamp).OriginalValue = model.ConcurrencyStamp;
 
-        // Update the properties
         existingUser.FirstName = model.FirstName;
         existingUser.LastName = model.LastName;
         existingUser. Email = model.Email;
         existingUser.PhoneNumber = model.PhoneNumber;
         
-        // Generate a new concurrency stamp manually
         existingUser.ConcurrencyStamp = Guid.NewGuid().ToString();
 
         try
         {
-            await _context.SaveChangesAsync(); // Use DbContext directly, not UserManager
+            await _context.SaveChangesAsync(); 
         }
         catch (DbUpdateConcurrencyException)
         {
