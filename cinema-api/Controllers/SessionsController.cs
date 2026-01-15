@@ -67,34 +67,6 @@ namespace CinemaApp.Controllers
 
         return Ok(result);
     }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,FilmTitle,StartTime,AuditoriumId")] Session session, int cinemaId)
-        {
-            if (ModelState.IsValid)
-            {
-                var existingSessions = await _context.Sessions
-                .Where(s => s.AuditoriumId == session.AuditoriumId)
-                .ToListAsync();
-
-                bool conflict = existingSessions.Any(s => Math.Abs((s.StartTime - session.StartTime).TotalHours) < 2);
-
-                if (conflict)
-                {
-                    ModelState.AddModelError("StartTime", "This start time conflicts with another session in the same auditorium");
-                    return Ok(session);
-                }
-                
-                session.StartTime = DateTime.SpecifyKind(session.StartTime, DateTimeKind.Utc);
-
-                _context.Add(session);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index), new { cinemaId = cinemaId });
-            }
-            return Ok(session);
-        }
-
         
        [HttpDelete("{id}")]
         public IActionResult Delete(int id)

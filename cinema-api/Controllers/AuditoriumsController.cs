@@ -12,6 +12,8 @@ using System.Runtime.CompilerServices;
 
 namespace CinemaApp.Controllers; 
 
+[ApiController] 
+[Route("api/auditoriums")]
 public class AuditoriumsController : Controller
 {
     private readonly CinemaContext _context; 
@@ -20,15 +22,17 @@ public class AuditoriumsController : Controller
         _context = context;
     }
 
-    public IActionResult SeatMap(int AuditoriumId, int SessionId)
+
+    [HttpGet("{auditoriumId}/sessions/{sessionId}")]
+    public async Task<IActionResult> SeatMap(int AuditoriumId, int SessionId)
     {
-        var seats = _context.Seats 
+        var seats = await _context.Seats 
             .Where(s => s.AuditoriumId == AuditoriumId) 
             .OrderBy(s => s.Xcoordinate) 
             .ThenBy(s => s.Ycoordinate) 
-            .ToList();
+            .ToListAsync();
 
-        var reservedSeats = _context.Reservations
+        var reservedSeats = await _context.Reservations
             .Where(r => r.SessionId == SessionId) 
             .Select(r => r.SeatId) 
             .ToHashSet();
@@ -39,9 +43,7 @@ public class AuditoriumsController : Controller
             Xcoordinate = s.Xcoordinate, 
             Ycoordinate = s.Ycoordinate, 
             IsReserved = reservedSeats.Contains(s.Id)
-        }).ToList();
-
-        ViewBag.SessionId = SessionId;
+        }).ToListAsync();
 
         return Ok(seatViewModel);
     }
