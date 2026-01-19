@@ -39,7 +39,6 @@ const Cinemas = () => {
                         className="list-group-item list-group-item-action"
                     >
                         <strong>{cinema.name}</strong>
-
                     </Link>
                 ))}
             </ul>

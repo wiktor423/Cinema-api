@@ -23,7 +23,8 @@ namespace CinemaApp.Controllers
             _context = context;
         }
 
-        // GET: Sessions
+    
+      
       public async Task<IActionResult> Index(int? cinemaId)
         {
             var sessions = _context.Sessions
@@ -58,6 +59,7 @@ namespace CinemaApp.Controllers
         var result = new SessionDto
         {
             Id = session.Id, 
+            AuditoriumId = auditorium.Id,
             FilmTitle = session.FilmTitle, 
             StartTime = session.StartTime
         };

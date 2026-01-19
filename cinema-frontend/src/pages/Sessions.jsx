@@ -50,12 +50,14 @@ const Sessions = () => {
   if (error) return <p>{error}</p>;
   if (sessions.length === 0) return <p>No sessions found.</p>;
 
-  return (
-    <div>
-      <h2>Sessions for Cinema #{id}</h2>
+ return (
+  <div>
+    <h2>Sessions for Cinema #{id}</h2>
 
-      <ul className="list-group">
-        {sessions.map((session) => (
+    <ul className="list-group">
+      {sessions.map((session) => {
+
+        return (
           <li
             key={session.id}
             className="list-group-item d-flex justify-content-between align-items-center"
@@ -64,32 +66,43 @@ const Sessions = () => {
               <strong>{session.filmTitle}</strong> —{" "}
               {new Date(session.startTime).toLocaleString()}
             </div>
-            {isAdmin &&(
-                <button
-              className="btn btn-danger btn-sm"
-              onClick={() => handleDelete(session.id)}
-            >
-              Delete
-            </button>
+
+            <div>
+              <Link
+                to={`/auditorium/${session.auditoriumId}/sessions/${session.id}`}
+                className="btn btn-info"
+              >
+                Make a Reservation
+              </Link>
+            </div>
+
+            {isAdmin && (
+              <button
+                className="btn btn-danger btn-sm"
+                onClick={() => handleDelete(session.id)}
+              >
+                Delete
+              </button>
             )}
           </li>
-        ))}
-      </ul>
+        );
+      })}
+    </ul>
 
-      <br />
+    <br />
 
-      {isAdmin && (
-        <div className="col-12">
-          <Link
-            to={`/cinemas/${id}/create-session`}
-            className="btn btn-primary"
-          >
-            Create a new Session
-          </Link>
-        </div>
-      )}
-    </div>
-  );
+    {isAdmin && (
+      <div className="col-12">
+        <Link
+          to={`/cinemas/${id}/create-session`}
+          className="btn btn-primary"
+        >
+          Create a new Session
+        </Link>
+      </div>
+    )}
+  </div>
+);
 
 };
 

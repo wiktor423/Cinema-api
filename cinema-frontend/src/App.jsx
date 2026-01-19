@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Cinemas from './pages/Cinemas';
 import Sessions from './pages/Sessions';
+import Auditoriums from './pages/Auditorium';
 import CreateSession from "./pages/CreateSession";
 import UserList from "./pages/UserList";
 import UserEdit from "./pages/UserEdit"; 
@@ -26,6 +27,7 @@ function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/cinemas" element={<Cinemas />} />
             <Route path="/cinemas/:id/sessions" element={<Sessions />} />
+            <Route path="/auditorium/:auditoriumId/sessions/:sessionId" element={<Auditoriums/>} />
             
             <Route
               path="/users" 

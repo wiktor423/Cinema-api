@@ -56,7 +56,8 @@ public class CinemaController : Controller
             {
                 Id = s.Id,
                 FilmTitle = s.FilmTitle,
-                StartTime = s.StartTime
+                StartTime = s.StartTime,
+                AuditoriumId = s.AuditoriumId 
             })
             .ToListAsync();
 

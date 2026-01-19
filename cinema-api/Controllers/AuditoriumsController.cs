@@ -26,25 +26,41 @@ public class AuditoriumsController : Controller
     [HttpGet("{auditoriumId}/sessions/{sessionId}")]
     public async Task<IActionResult> SeatMap(int AuditoriumId, int SessionId)
     {
+        var auditorium = await _context.Auditoriums
+        .AsNoTracking()
+        .FirstOrDefaultAsync(a => a.Id == AuditoriumId);
+
+        if (auditorium == null)
+            return NotFound("Auditorium not found");
+
         var seats = await _context.Seats 
             .Where(s => s.AuditoriumId == AuditoriumId) 
             .OrderBy(s => s.Xcoordinate) 
             .ThenBy(s => s.Ycoordinate) 
             .ToListAsync();
 
-        var reservedSeats = await _context.Reservations
+        var reservedSeats = _context.Reservations
             .Where(r => r.SessionId == SessionId) 
             .Select(r => r.SeatId) 
             .ToHashSet();
 
-        var seatViewModel = seats.Select(s => new SeatView
+        var seatViews = seats.Select(s => new SeatView
         {
             Id = s.Id, 
             Xcoordinate = s.Xcoordinate, 
             Ycoordinate = s.Ycoordinate, 
             IsReserved = reservedSeats.Contains(s.Id)
-        }).ToListAsync();
+        }).ToList();
 
-        return Ok(seatViewModel);
+        var response = new SeatMapResponse
+        {
+            AuditoriumId = auditorium.Id,
+            AuditoriumName = auditorium.Name,
+            RowNum = auditorium.RowNum,
+            SeatsPerRow = auditorium.SeatsPerRow,
+            Seats = seatViews
+        };
+
+        return Ok(response);
     }
 }
