@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import api from "../api";
 
 const Auditoriums = () => {
@@ -38,7 +38,6 @@ const Auditoriums = () => {
 
     return (
         <div className="container mt-4">
-            {/* Display the Auditorium Name from the API */}
             <h1>{seatMap.auditoriumName} - Seat Selection</h1>
             
             <div className="d-flex justify-content-center mt-4">
@@ -51,18 +50,19 @@ const Auditoriums = () => {
                     }}
                 >
                     {seatMap.seats.map((seat) => (
-                        <div 
-                            key={seat.id} 
-                            className={`p-2 border rounded ${seat.isReserved ? 'bg-danger text-white' : 'bg-success text-white'}`}
-                            style={{ 
-                                cursor: seat.isReserved ? 'not-allowed' : 'pointer', 
-                                textAlign: 'center',
-                                minWidth: '60px' // Ensures seats don't get too squished
-                            }}
+                        <Link
+                            key={seat.id}
+                            to={`/reserve/${seatMap.sessionId}/${seat.id}`} 
+                            className={`p-2 border rounded d-flex align-items-center justify-content-center ${
+                            seat.isReserved ? 'bg-danger text-white pointer-events-none' : 'bg-success text-white'
+                            }`}
+
                             title={`Row: ${seat.xcoordinate}, Seat: ${seat.ycoordinate}`}
+                            style={{ minWidth: '60px', textAlign: 'center' }}
                         >
-                            <small>{seat.xcoordinate}-{seat.ycoordinate}</small>
-                        </div>
+
+                        <small>{seat.xcoordinate}-{seat.ycoordinate}</small>
+                    </Link>
                     ))}
                 </div>
             </div>

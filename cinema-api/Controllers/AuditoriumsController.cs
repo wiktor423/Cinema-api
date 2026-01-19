@@ -54,6 +54,7 @@ public class AuditoriumsController : Controller
 
         var response = new SeatMapResponse
         {
+            SessionId = SessionId,
             AuditoriumId = auditorium.Id,
             AuditoriumName = auditorium.Name,
             RowNum = auditorium.RowNum,

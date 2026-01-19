@@ -10,6 +10,7 @@ import Auditoriums from './pages/Auditorium';
 import CreateSession from "./pages/CreateSession";
 import UserList from "./pages/UserList";
 import UserEdit from "./pages/UserEdit"; 
+import Reservation from "./pages/Reservation"
 
 import { AuthProvider } from "./context/AuthContext";
 import RoleProtectedRoute from "./components/RoleProtectedRoute";
@@ -28,6 +29,7 @@ function App() {
             <Route path="/cinemas" element={<Cinemas />} />
             <Route path="/cinemas/:id/sessions" element={<Sessions />} />
             <Route path="/auditorium/:auditoriumId/sessions/:sessionId" element={<Auditoriums/>} />
+            <Route path="/reserve/:sessionId/:seatId" element={<Reservation />} />
             
             <Route
               path="/users" 

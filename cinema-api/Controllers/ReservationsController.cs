@@ -13,7 +13,9 @@ using Npgsql;
 
 namespace CinemaApp.Controllers; 
 
-public class ReservationsController : Controller
+[ApiController] 
+[Route("api/[controller]")]
+public class ReservationsController : ControllerBase
 {
     private readonly CinemaContext _context; 
     private readonly UserManager<User> _userManager;
@@ -23,29 +25,13 @@ public class ReservationsController : Controller
         _context = context;
         _userManager = userManager;
     }
+   
 
-    public IActionResult Index()
+    [HttpGet("{seatId}/{sessionId}")]
+    public IActionResult Create(int seatId, int sessionId)
     {   
-        var userId = _userManager.GetUserId(User);
-
-        var reservations = _context.Reservations 
-            .Include(r => r.Session) 
-            .Include(r => r.Seat) 
-            .Include(r => r.Session.Auditorium.Cinema)
-            .Where(r => r.UserId == userId) 
-            .ToList();
-
-        return View(reservations);
-    }
-
-    public IActionResult SelectSeat()
-    {
-        return View();
-    }   
-    public IActionResult Create(int seat_Id, int session_Id)
-    {   
-        var session = _context.Sessions.FirstOrDefault(s => s.Id == session_Id);
-        var seat = _context.Seats.FirstOrDefault(s => s.Id == seat_Id); 
+        var session = _context.Sessions.FirstOrDefault(s => s.Id == sessionId);
+        var seat = _context.Seats.FirstOrDefault(s => s.Id == seatId); 
 
         if(session == null || seat == null)
         {
@@ -57,27 +43,25 @@ public class ReservationsController : Controller
 
         var viewModel = new Reservation
         {
-            SessionId = session_Id,
+            SessionId = sessionId,
             UserId = user_Id,
-            SeatId = seat_Id,
+            SeatId = seatId,
             Session = session,
             Seat = seat, 
             User = user
         };
 
-        return View(viewModel);
+        return Ok(viewModel);
     }
 
     [HttpPost]
     public async Task<IActionResult> Create(Reservation reservation)
     {
-        if(!ModelState.IsValid) return View("Confirm", reservation);
-
         try
         {
             _context.Reservations.Add(reservation); 
             await _context.SaveChangesAsync();
-            return RedirectToAction("Success");
+            return Ok(reservation);
         }
 
         catch (DbUpdateException ex)
@@ -85,80 +69,73 @@ public class ReservationsController : Controller
             if(ex.InnerException is Npgsql.PostgresException pgEx && pgEx.SqlState == "23505")
             ModelState.AddModelError("", "Sorry, this seat was just reserved");
 
-            return View("ConcurrencyError", reservation);
+            return BadRequest();
         }
     }
 
 
 
     // GET:  Reservations/Delete/5
-    public async Task<IActionResult> Delete(int?  id, bool? concurrencyError)
-    {
-        if (id == null)
-        {
-            return NotFound();
-        }
+    // public async Task<IActionResult> Delete(int?  id, bool? concurrencyError)
+    // {
+    //     if (id == null)
+    //     {
+    //         return NotFound();
+    //     }
 
-        var reservation = await _context. Reservations
-            .Include(r => r.Session)
-            .Include(r => r.Seat)
-            .FirstOrDefaultAsync(r => r.Id == id);
+    //     var reservation = await _context. Reservations
+    //         .Include(r => r.Session)
+    //         .Include(r => r.Seat)
+    //         .FirstOrDefaultAsync(r => r.Id == id);
 
-        if (reservation == null)
-        {
-            if (concurrencyError.GetValueOrDefault())
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            return NotFound();
-        }
+    //     if (reservation == null)
+    //     {
+    //         if (concurrencyError.GetValueOrDefault())
+    //         {
+    //             return RedirectToAction(nameof(Index));
+    //         }
+    //         return NotFound();
+    //     }
 
     
-        var xmin = _context.Entry(reservation).Property<uint>("xmin").CurrentValue;
-        ViewData["RowVersion"] = xmin;
+    //     var xmin = _context.Entry(reservation).Property<uint>("xmin").CurrentValue;
+    //     ViewData["RowVersion"] = xmin;
 
-        if (concurrencyError.GetValueOrDefault())
-        {
-            ViewData["ConcurrencyErrorMessage"] = "The record you tried to delete was modified by another user. ";
-        }
+    //     if (concurrencyError.GetValueOrDefault())
+    //     {
+    //         ViewData["ConcurrencyErrorMessage"] = "The record you tried to delete was modified by another user. ";
+    //     }
 
-        return View(reservation);
-    }
+    //     return View(reservation);
+    // }
 
-    // POST: Reservations/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int id, uint rowVersion)
-    {
-        var reservation = await _context.Reservations.FindAsync(id);
+    // // POST: Reservations/Delete/5
+    // [HttpPost, ActionName("Delete")]
+    // [ValidateAntiForgeryToken]
+    // public async Task<IActionResult> DeleteConfirmed(int id, uint rowVersion)
+    // {
+    //     var reservation = await _context.Reservations.FindAsync(id);
 
-        if (reservation == null)
-        {
-            return RedirectToAction(nameof(Index));
-        }
+    //     if (reservation == null)
+    //     {
+    //         return RedirectToAction(nameof(Index));
+    //     }
 
-        _context.Entry(reservation).Property<uint>("xmin").OriginalValue = rowVersion;
+    //     _context.Entry(reservation).Property<uint>("xmin").OriginalValue = rowVersion;
 
-        try
-        {
-            _context. Reservations.Remove(reservation);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-        catch (DbUpdateConcurrencyException)
-        {
-            return RedirectToAction(nameof(Delete), new
-            {
-                id = id,
-                concurrencyError = true
-            });
-        }
-    }
-
-
-
-    public IActionResult Success()
-    {
-        return View();
-    }
+    //     try
+    //     {
+    //         _context. Reservations.Remove(reservation);
+    //         await _context.SaveChangesAsync();
+    //         return RedirectToAction(nameof(Index));
+    //     }
+    //     catch (DbUpdateConcurrencyException)
+    //     {
+    //         return RedirectToAction(nameof(Delete), new
+    //         {
+    //             id = id,
+    //             concurrencyError = true
+    //         });
+    //     }
+    // }
 }
