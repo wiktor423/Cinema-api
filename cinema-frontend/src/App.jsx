@@ -11,6 +11,8 @@ import CreateSession from "./pages/CreateSession";
 import UserList from "./pages/UserList";
 import UserEdit from "./pages/UserEdit"; 
 import Reservation from "./pages/Reservation"
+import ReservationList from "./pages/ReservationList"
+
 
 import { AuthProvider } from "./context/AuthContext";
 import RoleProtectedRoute from "./components/RoleProtectedRoute";
@@ -27,6 +29,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/cinemas" element={<Cinemas />} />
+            <Route path="/reservations/mine" element={<ReservationList />} />
             <Route path="/cinemas/:id/sessions" element={<Sessions />} />
             <Route path="/auditorium/:auditoriumId/sessions/:sessionId" element={<Auditoriums/>} />
             <Route path="/reserve/:sessionId/:seatId" element={<Reservation />} />
