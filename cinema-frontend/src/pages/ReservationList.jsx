@@ -22,6 +22,21 @@ const ReservationList = () =>{
         getReservations();
     }, []);
 
+    const handleCancel = async (reservationId) =>{
+        if (!window.confirm("Are you sure you want to cancel this reservation?")) {
+            return;
+        }
+        try{
+            await api.delete(`reservations/${reservationId}`);
+            setReservations(prev => prev.filter(r => r.reservationId !== reservationId));
+
+            alert("Reservation cancelled successfully.");
+        } catch (err) {
+            console.error(err);
+            alert("Failed to cancel reservation.");
+        }
+    };
+
     if (loading) return <div className="text-center mt-5">Loading...</div>;
     if (error) return <div className="alert alert-danger mt-5">{error}</div>;
 
@@ -44,6 +59,12 @@ const ReservationList = () =>{
                                         <strong>Seat:</strong> {res.yCoordinate}
                                     </p>
                                 </div>
+                                <button 
+                                            className="btn btn-danger btn-sm"
+                                            onClick={() => handleCancel(res.reservationId)}
+                                        >
+                                            Cancel
+                                </button>
                             </div>
                         </div>
                     ))}
