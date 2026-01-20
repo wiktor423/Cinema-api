@@ -10,6 +10,7 @@ using CinemaApp.Models;
 using System.Runtime.CompilerServices;
 using Microsoft.AspNetCore.Identity;
 using Npgsql;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CinemaApp.Controllers; 
 
@@ -51,6 +52,30 @@ public class ReservationsController : ControllerBase
         };
 
         return Ok(viewModel);
+    }
+
+    [HttpGet("mine")]
+    [Authorize]
+    public async Task<IActionResult> GetMyReservations()
+    {   
+        var userId = _userManager.GetUserId(User);
+
+        //if(userId == null) return Unauthorized();
+
+        var reservations = await _context.Reservations
+            .Where(r => r.UserId == userId)
+            .OrderByDescending(r => r.Session.StartTime) 
+            .Select(r => new ReservationDto
+            {
+                ReservationId = r.Id, 
+                FilmTitle = r.Session.FilmTitle,
+                StartTime = r.Session.StartTime,
+                XCoordinate = r.Seat.Xcoordinate,  
+                YCoordinate = r.Seat.Ycoordinate
+
+            }).ToListAsync();
+
+        return Ok(reservations);
     }
 
     [HttpPost]
