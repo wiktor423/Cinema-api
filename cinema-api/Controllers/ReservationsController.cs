@@ -48,28 +48,40 @@ public class ReservationsController : ControllerBase
             SeatId = seatId,
             Session = session,
             Seat = seat, 
-            User = user
         };
 
         return Ok(viewModel);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(Reservation reservation)
+    public async Task<IActionResult> Create([FromBody] ReservationDto reservation)
     {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
         try
         {
-            _context.Reservations.Add(reservation); 
+            var newReservation = new Reservation
+            {
+                SeatId = reservation.SeatId, 
+                SessionId = reservation.SessionId, 
+                UserId = reservation.UserId     
+            };
+
+            _context.Reservations.Add(newReservation); 
             await _context.SaveChangesAsync();
-            return Ok(reservation);
+            return Ok();
         }
 
         catch (DbUpdateException ex)
         {
-            if(ex.InnerException is Npgsql.PostgresException pgEx && pgEx.SqlState == "23505")
-            ModelState.AddModelError("", "Sorry, this seat was just reserved");
-
-            return BadRequest();
+            if (ex.InnerException is Npgsql.PostgresException pgEx && pgEx.SqlState == "23505")
+            {
+                return Conflict("Sorry, this seat was just reserved"); 
+            }
+            return BadRequest(ex.Message);
         }
     }
 
