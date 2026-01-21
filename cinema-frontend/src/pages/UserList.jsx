@@ -23,11 +23,12 @@ const UserList = () => {
     }, []);
 
     const handleDelete = async (userId) =>{
-        if (!window.confirm("Are you sure you want to cancel this reservation?")) {
+        if (!window.confirm("Are you sure you want to delete this user?")) {
             return;
         }
         try{
             await api.delete(`adminusers/${userId}`);
+            setUsers(currentUsers => currentUsers.filter(user => user.id !== userId));
         } catch(err){
             setError("An error occured while deleting the user");
         }
