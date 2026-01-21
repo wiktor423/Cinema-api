@@ -93,15 +93,11 @@ namespace CinemaApp.Controllers
 
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUser(string id, [FromQuery] string concurrencyStamp)
+        public async Task<IActionResult> DeleteUser(string id)
         {
             var user = await _context.Users.FindAsync(id);
             if (user == null) return NotFound();
 
-            if (user.ConcurrencyStamp != concurrencyStamp)
-            {
-                return Conflict(new { message = "The user state has changed. Refresh before deleting." });
-            }
 
             var result = await _userManager.DeleteAsync(user);
             if (!result.Succeeded) return BadRequest(result.Errors);

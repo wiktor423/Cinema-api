@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom"; 
+import { Link, ServerRouter } from "react-router-dom"; 
 import api from '../api';
 
 const UserList = () => {
@@ -22,10 +22,21 @@ const UserList = () => {
         fetchUsers();
     }, []);
 
+    const handleDelete = async (userId) =>{
+        if (!window.confirm("Are you sure you want to cancel this reservation?")) {
+            return;
+        }
+        try{
+            await api.delete(`adminusers/${userId}`);
+        } catch(err){
+            setError("An error occured while deleting the user");
+        }
+    };
+
     if (loading) return <p>Loading users...</p>;
     if (error) return <p className="text-danger">{error}</p>;
 
-    return (
+return (
         <div className="container mt-4">
             <h1>Users</h1>
             <ul className="list-group">
@@ -38,9 +49,18 @@ const UserList = () => {
                                 {user.firstName} {user.lastName}
                             </span>
                         </div>
-                        <Link to={`/users/edit/${user.id}`} className="btn btn-primary btn-sm">
-                            Edit
-                        </Link>
+
+                        <div className="d-flex gap-2"> 
+                            <Link to={`/users/edit/${user.id}`} className="btn btn-primary btn-sm">
+                                Edit
+                            </Link>
+                            <button 
+                                className="btn btn-danger btn-sm"
+                                onClick={() => handleDelete(user.id)}
+                            >
+                                Delete User
+                            </button>
+                        </div>
                     </li>
                 ))}
             </ul>
