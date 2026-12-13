@@ -23,7 +23,7 @@ const CreateSession = () => {
         StartTime: new Date(startDate) 
       };
 
-      await api.post(`/sessions/create?cinemaId=${cinemaId}`, session);
+      await api.post(`/sessions?cinemaId=${cinemaId}`, session);
       alert("Session created successfully!");
       setFilmTitle("");
       setStartDate("");

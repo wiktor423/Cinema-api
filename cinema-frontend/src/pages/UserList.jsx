@@ -10,7 +10,7 @@ const UserList = () => {
     useEffect(() => {
         const fetchUsers = async () => {
             try {
-                const response = await api.get("/adminusers/getusers");
+                const response = await api.get("/adminusers");
                 setUsers(response.data);
             } catch (err) {
                 setError("Failed to load list of accounts");

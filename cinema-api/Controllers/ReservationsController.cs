@@ -29,7 +29,7 @@ public class ReservationsController : ControllerBase
    
 
     [HttpGet("{seatId}/{sessionId}")]
-    public IActionResult Create(int seatId, int sessionId)
+    public IActionResult GetReservationPreview(int seatId, int sessionId)
     {   
         var session = _context.Sessions.FirstOrDefault(s => s.Id == sessionId);
         var seat = _context.Seats.FirstOrDefault(s => s.Id == seatId); 
@@ -79,6 +79,7 @@ public class ReservationsController : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     public async Task<IActionResult> Create([FromBody] ReservationDto reservation)
     {
         if (!ModelState.IsValid)
@@ -86,18 +87,21 @@ public class ReservationsController : ControllerBase
             return BadRequest(ModelState);
         }
 
+        var userId = _userManager.GetUserId(User);
+        if (userId == null) return Unauthorized();
+
         try
         {
             var newReservation = new Reservation
             {
                 SeatId = reservation.SeatId, 
                 SessionId = reservation.SessionId, 
-                UserId = reservation.UserId     
+                UserId = userId
             };
 
             _context.Reservations.Add(newReservation); 
             await _context.SaveChangesAsync();
-            return Ok();
+            return StatusCode(StatusCodes.Status201Created, new { id = newReservation.Id });
         }
 
         catch (DbUpdateException ex)
@@ -141,6 +145,6 @@ public class ReservationsController : ControllerBase
         _context.Reservations.Remove(reservation);
         await _context.SaveChangesAsync();
 
-        return Ok("Reservation cancelled.");
+        return NoContent();
     }
 }

@@ -14,7 +14,7 @@ namespace CinemaApp.Controllers;
 
 [ApiController] 
 [Route("api/auditoriums")]
-public class AuditoriumsController : Controller
+public class AuditoriumsController : ControllerBase
 {
     private readonly CinemaContext _context; 
     public AuditoriumsController(CinemaContext context)

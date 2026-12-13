@@ -25,7 +25,7 @@ public class CinemaController : ControllerBase
             _context = context;
         }
 
-    [HttpGet("getcinemas")]
+    [HttpGet]
     public async Task<IActionResult> GetCinemas()
     {
         var cinemas = await _context.Cinemas

@@ -11,7 +11,7 @@ const Cinemas = () => {
     useEffect(() => {
         const fetchCinemas = async () => {
             try{
-                const response = await api.get("/cinemas/getcinemas"); 
+                const response = await api.get("/cinemas"); 
                 setCinemas(response.data);
             }
             catch(err){

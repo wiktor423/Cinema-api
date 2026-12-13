@@ -28,7 +28,7 @@ namespace CinemaApp.Controllers
             _userManager = userManager;
         }
 
-        [HttpGet("getusers")]
+        [HttpGet]
         public async Task<IActionResult> GetUsers()
         {
             var users = await _context.Users.Select(u => new UserDto

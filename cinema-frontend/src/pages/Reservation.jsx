@@ -37,8 +37,7 @@
             try{
                 const payload = {
                     sessionId: parseInt(details.sessionId), 
-                    seatId: parseInt(details.seatId), 
-                    userId: details.userId  
+                    seatId: parseInt(details.seatId)
                 };
 
                 await api.post(`/reservations`, payload);
